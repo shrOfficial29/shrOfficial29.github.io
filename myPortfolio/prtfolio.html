@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shraddha Sahare — PHP Laravel Developer</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    :root{
+      --bg:#020617;
+      --card:#0f172a;
+      --accent:#4f46e5;
+      --text:#e2e8f0;
+      --muted:#94a3b8;
+    }
+
+    body{
+      background: radial-gradient(circle at top,#0f172a 0,#020617 60%);
+      color: var(--text);
+      font-family: ui-sans-serif,system-ui,Arial;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    .nav-pill{
+      transition:0.25s;
+      background: rgba(15,23,42,.7);
+      border: 1px solid rgba(148,163,184,.3);
+      color: var(--muted);
+    }
+    .nav-pill:hover{
+      border-color: rgba(148,163,184,.6);
+    }
+    .nav-pill.active{
+      background:rgba(79,70,229,.2);
+      color:#fff;
+      border-color: var(--accent);
+      box-shadow: 0 10px 30px rgba(15,23,42,.8);
+      transform:translateY(-1px);
+    }
+
+    .tab-content{
+      animation: fadeIn .35s ease-out both;
+    }
+
+    @keyframes fadeIn{
+      from{ opacity:0; transform: translateY(10px); }
+      to{ opacity:1; transform:none; }
+    }
+
+    .glass-card{
+      background: rgba(15,23,42,.85);
+      border: 1px solid rgba(30,64,175,.3);
+      box-shadow: 0 18px 45px rgba(15,23,42,.9);
+    }
+
+    .chip{
+      border-radius:999px;
+      padding:.25rem .7rem;
+      font-size: .7rem;
+      background: rgba(15,23,42,.8);
+      border:1px solid rgba(148,163,184,.35);
+      white-space: nowrap;
+    }
+  </style>
+</head>
+
+<body class="min-h-screen">
+<div class="max-w-6xl mx-auto px-4 md:px-6 py-8 md:py-12">
+  <div class="flex flex-col md:flex-row gap-6 md:gap-8">
+
+    <!-- SIDEBAR -->
+    <aside class="md:w-80 glass-card rounded-3xl p-6 flex-shrink-0 backdrop-blur-lg">
+      <div class="flex flex-col items-center">
+        <div class="w-28 h-28 rounded-2xl overflow-hidden border border-slate-700 shadow-lg">
+          <!-- Replace with your real image path -->
+          <img src="your-photo.jpg" class="w-full h-full object-cover" alt="Shraddha Sahare">
+        </div>
+
+        <h1 class="mt-4 text-xl font-semibold text-slate-50">Shraddha Sahare</h1>
+        <p class="text-xs uppercase tracking-[0.18em] text-slate-400 mt-1">
+          PHP Laravel Developer
+        </p>
+
+        <div class="flex flex-wrap gap-2 mt-3 justify-center text-[11px] text-slate-300">
+          <span class="chip">3+ Years Experience</span>
+          <span class="chip">SaaS & Enterprise</span>
+          <span class="chip">Indore, India</span>
+        </div>
+      </div>
+
+      <div class="mt-6 space-y-3">
+        <button
+          type="button"
+          data-open-contact
+          class="w-full text-center text-sm font-medium bg-indigo-500 hover:bg-indigo-400 text-white py-2.5 rounded-xl transition">
+          Hire Me
+        </button>
+        <a href="/cv/Shraddha_Sahare_CV_Final.docx" download
+           class="block text-center text-sm font-medium border border-slate-700 bg-slate-900/70 hover:bg-slate-800 py-2.5 rounded-xl transition">
+          Download CV
+        </a>
+      </div>
+
+      <div class="mt-6 border-t border-slate-800 pt-4 space-y-3 text-sm">
+        <div class="flex items-start gap-2">
+          <span class="text-xs text-slate-500 w-16">Email</span>
+          <a href="mailto:shraddhasahare755@gmail.com" class="text-slate-200 hover:underline break-all">
+            shraddhasahare755@gmail.com
+          </a>
+        </div>
+
+        <div class="flex items-start gap-2">
+          <span class="text-xs text-slate-500 w-16">Phone</span>
+          <a href="tel:+919691890495" class="text-slate-200 hover:underline">
+            +91 96918 90495
+          </a>
+        </div>
+
+        <div class="flex items-start gap-2">
+          <span class="text-xs text-slate-500 w-16">LinkedIn</span>
+          <a href="https://linkedin.com/in/shraddha-sahare-b75ba4275"
+             class="text-slate-200 hover:underline" target="_blank">
+            /shraddha-sahare-b75ba4275
+          </a>
+        </div>
+
+        <!-- Optional GitHub – update URL if you have it -->
+        <!--
+        <div class="flex items-start gap-2">
+          <span class="text-xs text-slate-500 w-16">GitHub</span>
+          <a href="https://github.com/yourusername"
+             class="text-slate-200 hover:underline" target="_blank">
+            github.com/yourusername
+          </a>
+        </div>
+        -->
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="flex-1 glass-card rounded-3xl p-6 backdrop-blur">
+      <!-- TAB NAVIGATION -->
+      <nav class="flex flex-wrap gap-2 mb-6 text-sm">
+        <button class="nav-pill active px-4 py-2 rounded-full" data-tab="aboutTab">About</button>
+        <button class="nav-pill px-4 py-2 rounded-full" data-tab="eduExpTab">Education & Experience</button>
+        <button class="nav-pill px-4 py-2 rounded-full" data-tab="skillCertTab">Skills & Certificates</button>
+        <button class="nav-pill px-4 py-2 rounded-full" data-tab="projectsTab">Projects</button>
+        <button class="nav-pill px-4 py-2 rounded-full" data-tab="servicesTab">Services</button>
+        <button class="nav-pill px-4 py-2 rounded-full" data-tab="contactTab">Contact</button>
+      </nav>
+
+      <!-- ABOUT -->
+      <section id="aboutTab" class="tab-content">
+        <h2 class="text-2xl font-semibold text-slate-50">About Me</h2>
+        <p class="mt-3 text-sm text-slate-300 leading-relaxed">
+          I am a results-driven <strong>PHP Laravel Developer</strong> with <strong>3+ years</strong> of hands-on experience
+          building scalable <strong>SaaS platforms</strong>, enterprise applications, POS systems, and management dashboards.
+          I specialize in <strong>RESTful APIs, multi-tenant architecture, database design</strong>, and performance optimization,
+          delivering solutions that are robust, maintainable, and business-focused.
+        </p>
+
+        <p class="mt-3 text-sm text-slate-300 leading-relaxed">
+          I enjoy working closely with product owners and teams to transform complex requirements into clean,
+          well-structured applications — with a strong emphasis on <strong>code quality, security, and user experience</strong>.
+        </p>
+
+        <!-- Quick Stats -->
+        <div class="grid gap-3 sm:grid-cols-3 text-xs mt-6">
+          <div class="bg-slate-900/80 border border-slate-800 p-3 rounded-2xl">
+            <div class="text-slate-400">Experience</div>
+            <div class="text-sm font-semibold text-slate-50">3+ Years</div>
+            <p class="text-[11px] text-slate-400 mt-1">
+              PHP, Laravel, Vue.js, REST APIs
+            </p>
+          </div>
+          <div class="bg-slate-900/80 border border-slate-800 p-3 rounded-2xl">
+            <div class="text-slate-400">Projects Delivered</div>
+            <div class="text-sm font-semibold text-slate-50">15+ Live</div>
+            <p class="text-[11px] text-slate-400 mt-1">
+              SaaS, Billing, Booking, E-commerce, Management systems
+            </p>
+          </div>
+          <div class="bg-slate-900/80 border border-slate-800 p-3 rounded-2xl">
+            <div class="text-slate-400">Location</div>
+            <div class="text-sm font-semibold text-slate-50">Indore, India</div>
+            <p class="text-[11px] text-slate-400 mt-1">
+              Open to Remote / Hybrid
+            </p>
+          </div>
+        </div>
+
+        <!-- What I Do -->
+        <div class="mt-6">
+          <h3 class="text-sm font-semibold tracking-widest text-slate-400 uppercase mb-3">
+            What I Do
+          </h3>
+          <div class="grid md:grid-cols-3 gap-3 text-sm">
+            <div class="bg-slate-900/80 border border-slate-800 p-3 rounded-2xl">
+              <div class="font-medium text-slate-100 mb-1">SaaS & Web Apps</div>
+              <p class="text-xs text-slate-400">
+                Design and develop scalable SaaS platforms with subscriptions, roles, and analytics dashboards.
+              </p>
+            </div>
+            <div class="bg-slate-900/80 border border-slate-800 p-3 rounded-2xl">
+              <div class="font-medium text-slate-100 mb-1">REST APIs & Integrations</div>
+              <p class="text-xs text-slate-400">
+                Build secure APIs and integrate payment gateways, notifications, and external services.
+              </p>
+            </div>
+            <div class="bg-slate-900/80 border border-slate-800 p-3 rounded-2xl">
+              <div class="font-medium text-slate-100 mb-1">Optimization & Maintenance</div>
+              <p class="text-xs text-slate-400">
+                Improve performance with query tuning, caching, and clean architecture refactoring.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tech Stack Row -->
+        <div class="mt-6">
+          <h3 class="text-sm font-semibold tracking-widest text-slate-400 uppercase mb-3">
+            Tech Stack
+          </h3>
+          <div class="flex flex-wrap gap-2 text-[11px]">
+            <span class="chip">Laravel</span>
+            <span class="chip">PHP</span>
+            <span class="chip">Vue.js</span>
+            <span class="chip">JavaScript</span>
+            <span class="chip">MySQL</span>
+            <span class="chip">PostgreSQL</span>
+            <span class="chip">REST APIs</span>
+            <span class="chip">HTML5</span>
+            <span class="chip">CSS3</span>
+            <span class="chip">Git & GitBash</span>
+            <span class="chip">Jira</span>
+            <span class="chip">ClickUp</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- EDUCATION & EXPERIENCE TAB -->
+      <section id="eduExpTab" class="tab-content hidden">
+        <h2 class="text-2xl font-semibold mb-4 text-slate-50">Education & Experience</h2>
+
+        <!-- EDUCATION FIRST -->
+        <h3 class="text-sm font-semibold uppercase tracking-widest text-slate-400 mb-3">
+          Education
+        </h3>
+
+        <div class="space-y-4 text-sm">
+          <div class="bg-slate-900/80 border border-slate-800 p-4 rounded-2xl">
+            <div class="flex flex-col sm:flex-row sm:justify-between gap-1">
+              <div class="font-medium text-slate-100">
+                BE — Computer Science & Technology
+              </div>
+              <div class="text-xs text-slate-400">Aug 2017 — Oct 2020</div>
+            </div>
+            <p class="text-xs text-slate-400 mt-1">
+              Girdhar Group Of Institute, Bhopal
+            </p>
+          </div>
+
+          <div class="bg-slate-900/80 border border-slate-800 p-4 rounded-2xl">
+            <div class="flex flex-col sm:flex-row sm:justify-between gap-1">
+              <div class="font-medium text-slate-100">
+                Polytechnic Diploma — Computer Science & Technology
+              </div>
+              <div class="text-xs text-slate-400">Aug 2014 — Oct 2017</div>
+            </div>
+            <p class="text-xs text-slate-400 mt-1">
+              Govt. Polytechnic College, Balaghat
+            </p>
+          </div>
+        </div>
+
+        <!-- EXPERIENCE SECOND -->
+        <h3 class="text-sm font-semibold uppercase tracking-widest text-slate-400 mt-6 mb-3">
+          Experience
+        </h3>
+
+        <div class="space-y-4 text-sm">
+          <div class="bg-slate-900/80 border border-slate-800 p-4 rounded-2xl">
+            <div class="flex flex-col sm:flex-row sm:justify-between gap-1">
+              <div class="font-medium text-slate-100">PHP Laravel Developer — ScaleUs Technologies</div>
+              <div class="text-xs text-slate-400">Oct 2024 – Present · Indore</div>
+            </div>
+            <p class="text-xs text-slate-400 mt-1">
+              SaaS, POS & Management Systems · Laravel · Vue.js · REST APIs
+            </p>
+            <ul class="mt-2 space-y-1 text-slate-300 text-[13px] leading-relaxed">
+              <li>• Building scalable SaaS & POS applications using Laravel & Vue.js.</li>
+              <li>• Implementing authentication, payment gateways, WebSockets & API performance tuning.</li>
+              <li>• Designing modular backend architecture for multi-tenant applications.</li>
+            </ul>
+          </div>
+
+          <div class="bg-slate-900/80 border border-slate-800 p-4 rounded-2xl">
+            <div class="flex flex-col sm:flex-row sm:justify-between gap-1">
+              <div class="font-medium text-slate-100">Software Developer — Engineer Master Solution</div>
+              <div class="text-xs text-slate-400">Aug 2022 – Jul 2024 · Indore</div>
+            </div>
+            <p class="text-xs text-slate-400 mt-1">
+              Laravel · Vue.js · RESTful APIs · Performance Optimization
+            </p>
+            <ul class="mt-2 space-y-1 text-slate-300 text-[13px] leading-relaxed">
+              <li>• Developed and deployed multiple commercial applications.</li>
+              <li>• Improved performance & reliability with database optimization & caching.</li>
+              <li>• Mentored juniors and improved code quality and project structure.</li>
+            </ul>
+          </div>
+
+          <div class="bg-slate-900/80 border border-slate-800 p-4 rounded-2xl">
+            <div class="flex flex-col sm:flex-row sm:justify-between gap-1">
+              <div class="font-medium text-slate-100">Intern — Logical Softech</div>
+              <div class="text-xs text-slate-400">Feb 2022 – Jul 2022 · Indore</div>
+            </div>
+            <p class="text-xs text-slate-400 mt-1">
+              CodeIgniter · REST APIs · Responsive Frontend
+            </p>
+            <ul class="mt-2 space-y-1 text-slate-300 text-[13px] leading-relaxed">
+              <li>• Built secure backend & frontend features for commercial systems.</li>
+              <li>• Improved responsive UI and user experience using JS & Vue.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- SKILLS & CERTIFICATES TAB -->
+      <section id="skillCertTab" class="tab-content hidden">
+        <h2 class="text-2xl font-semibold mb-4 text-slate-50">Skills & Certificates</h2>
+
+        <h3 class="text-sm font-semibold uppercase tracking-widest text-slate-400 mb-3">Skills</h3>
+        <div class="grid sm:grid-cols-2 gap-3 text-sm">
+          <div class="bg-slate-900/80 border border-slate-800 p-3 rounded-2xl">
+            <div class="font-medium text-slate-100 mb-1">Languages</div>
+            <p class="text-xs text-slate-300">PHP, JavaScript, SQL, HTML5, CSS3</p>
+          </div>
+          <div class="bg-slate-900/80 border border-slate-800 p-3 rounded-2xl">
+            <div class="font-medium text-slate-100 mb-1">Frameworks</div>
+            <p class="text-xs text-slate-300">Laravel, CodeIgniter, Vue.js</p>
+          </div>
+          <div class="bg-slate-900/80 border border-slate-800 p-3 rounded-2xl">
+            <div class="font-medium text-slate-100 mb-1">Databases</div>
+            <p class="text-xs text-slate-300">MySQL, PostgreSQL</p>
+          </div>
+          <div class="bg-slate-900/80 border border-slate-800 p-3 rounded-2xl">
+            <div class="font-medium text-slate-100 mb-1">Tools</div>
+            <p class="text-xs text-slate-300">Git, GitBash, Jira, ClickUp</p>
+          </div>
+          <div class="bg-slate-900/80 border border-slate-800 p-3 rounded-2xl sm:col-span-2">
+            <div class="font-medium text-slate-100 mb-1">Concepts</div>
+            <p class="text-xs text-slate-300">
+              MVC Architecture, RESTful APIs, Responsive Design, API Integration,
+              Debugging & Optimization, Team Collaboration
+            </p>
+          </div>
+        </div>
+
+        <h3 class="text-sm font-semibold uppercase tracking-widest text-slate-400 mt-6 mb-3">Certificates</h3>
+        <ul class="space-y-2 text-xs text-slate-300">
+          <li>• Central Training Institute, Madhya Pradesh Poorva Kshetra Vidyut Vitaran Co. Ltd.</li>
+          <li>• Software Development Course — Octal IT Services, Balaghat (2019)</li>
+          <li>• Python Training — HPE Summer Training Nodal Center, Bhopal</li>
+        </ul>
+      </section>
+
+      <!-- PROJECTS -->
+      <section id="projectsTab" class="tab-content hidden">
+        <h2 class="text-2xl font-semibold mb-4 text-slate-50">Highlighted Projects</h2>
+
+        <div class="grid gap-4 sm:grid-cols-2 text-sm">
+          <article class="bg-slate-900/80 border border-slate-800 rounded-2xl p-4 hover:border-indigo-500 transition">
+            <h3 class="font-medium text-slate-100">Pixel Profile — SaaS VCard Builder</h3>
+            <p class="text-slate-300 mt-1">
+              SaaS platform for instant website & VCard creation with templates, subscriptions, and analytics.
+            </p>
+            <p class="text-xs text-slate-400 mt-2">Laravel · Vue.js · MySQL · SaaS</p>
+          </article>
+
+          <article class="bg-slate-900/80 border border-slate-800 rounded-2xl p-4 hover:border-indigo-500 transition">
+            <h3 class="font-medium text-slate-100">ScaleSociety — Society Management System</h3>
+            <p class="text-slate-300 mt-1">
+              Web & mobile system for society management: residents, maintenance, events, and role-based access.
+            </p>
+            <p class="text-xs text-slate-400 mt-2">Laravel · APIs · Notifications</p>
+          </article>
+
+          <article class="bg-slate-900/80 border border-slate-800 rounded-2xl p-4 hover:border-indigo-500 transition">
+            <h3 class="font-medium text-slate-100">Invoice Maker — SaaS Billing Platform</h3>
+            <p class="text-slate-300 mt-1">
+              Billing SaaS with customizable invoice templates, PDF exports, and user dashboards.
+            </p>
+            <p class="text-xs text-slate-400 mt-2">Laravel · PDF · Multi-tenant</p>
+          </article>
+
+          <article class="bg-slate-900/80 border border-slate-800 rounded-2xl p-4 hover:border-indigo-500 transition">
+            <h3 class="font-medium text-slate-100">Texmo Pipe Truck Booking</h3>
+            <p class="text-slate-300 mt-1">
+              Consignment transfer and bidding system for logistics with real-time notifications and bidding flow.
+            </p>
+            <p class="text-xs text-slate-400 mt-2">Laravel · Realtime · Logistics</p>
+          </article>
+
+          <article class="bg-slate-900/80 border border-slate-800 rounded-2xl p-4 hover:border-indigo-500 transition">
+            <h3 class="font-medium text-slate-100">POS — Restaurant Management (Web & App)</h3>
+            <p class="text-slate-300 mt-1">
+              Restaurant POS to manage menu, orders, and billing using Laravel APIs and mobile integration.
+            </p>
+            <p class="text-xs text-slate-400 mt-2">Laravel · APIs · POS</p>
+          </article>
+
+          <article class="bg-slate-900/80 border border-slate-800 rounded-2xl p-4 hover:border-indigo-500 transition">
+            <h3 class="font-medium text-slate-100">Madbox.shop — E-commerce Platform</h3>
+            <p class="text-slate-300 mt-1">
+              Full e-commerce site with secure payment and shipping API integration.
+            </p>
+            <p class="text-xs text-slate-400 mt-2">Laravel · E-commerce · Payments</p>
+          </article>
+        </div>
+
+        <!-- Other Projects List -->
+        <h3 class="text-sm font-semibold uppercase tracking-widest text-slate-400 mt-6 mb-3">
+          Other Notable Projects
+        </h3>
+        <ul class="text-xs text-slate-300 space-y-1">
+          <li>• Natrix — Government Management System</li>
+          <li>• EducateLife — Audio Book Application (Laravel + Flutter integration)</li>
+          <li>• Future OSS — Admin Management Panel for network provider</li>
+          <li>• Verve Health — Therapy center admin panel</li>
+          <li>• Site Sphere — Electrician service admin dashboard</li>
+        </ul>
+      </section>
+
+      <!-- SERVICES -->
+      <section id="servicesTab" class="tab-content hidden">
+        <h2 class="text-2xl font-semibold mb-4 text-slate-50">Services</h2>
+        <p class="text-sm text-slate-300 mb-4">
+          I am available for full-time roles, contract work, and freelance projects. Here are some ways I can help:
+        </p>
+
+        <div class="grid md:grid-cols-2 gap-4 text-sm">
+          <div class="bg-slate-900/80 border border-slate-800 p-4 rounded-2xl">
+            <h3 class="font-medium text-slate-100 mb-1">SaaS & Product Development</h3>
+            <p class="text-xs text-slate-300">
+              End-to-end development of SaaS products with subscription models, role management, and analytics dashboards.
+            </p>
+          </div>
+          <div class="bg-slate-900/80 border border-slate-800 p-4 rounded-2xl">
+            <h3 class="font-medium text-slate-100 mb-1">API Design & Integrations</h3>
+            <p class="text-xs text-slate-300">
+              Designing RESTful APIs and integrating third-party services such as payment gateways and messaging platforms.
+            </p>
+          </div>
+          <div class="bg-slate-900/80 border border-slate-800 p-4 rounded-2xl">
+            <h3 class="font-medium text-slate-100 mb-1">Admin Panels & Dashboards</h3>
+            <p class="text-xs text-slate-300">
+              Building clean, role-based admin panels for operations, billing, reporting, and business monitoring.
+            </p>
+          </div>
+          <div class="bg-slate-900/80 border border-slate-800 p-4 rounded-2xl">
+            <h3 class="font-medium text-slate-100 mb-1">Performance & Maintenance</h3>
+            <p class="text-xs text-slate-300">
+              Auditing and optimizing existing Laravel applications for performance, security, and scalability.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section id="contactTab" class="tab-content hidden">
+        <h2 class="text-2xl font-semibold mb-4 text-slate-50">Contact Me</h2>
+        <p class="text-sm text-slate-300 mb-4">
+          Have an opportunity, project, or role in mind? Share a few details and I’ll get back to you.
+        </p>
+        <form id="contactForm" class="space-y-3 max-w-lg">
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">Name</label>
+            <input
+              name="name"
+              placeholder="Your Name"
+              class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-indigo-500"
+              required>
+          </div>
+
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">Email</label>
+            <input
+              type="email"
+              name="email"
+              placeholder="you@example.com"
+              class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-indigo-500"
+              required>
+          </div>
+
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">Message</label>
+            <textarea
+              name="message"
+              placeholder="Tell me briefly about your project or requirement..."
+              rows="5"
+              class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-indigo-500"
+              required></textarea>
+          </div>
+
+          <button
+            type="submit"
+            class="px-4 py-2.5 bg-indigo-500 hover:bg-indigo-400 text-white rounded-xl w-full text-sm font-medium transition">
+            Send Message
+          </button>
+
+          <p id="contactSuccess" class="hidden text-xs text-emerald-400 mt-2">
+            Thank you! Your message has been sent. (Demo message — hook this to backend)
+          </p>
+        </form>
+      </section>
+    </main>
+  </div>
+</div>
+
+<!-- WHATSAPP FLOAT -->
+<a href="https://wa.me/919691890495" target="_blank"
+   class="fixed bottom-6 right-6 bg-green-600 hover:bg-green-500 text-white px-4 py-3 rounded-full shadow-xl text-sm">
+  WhatsApp 💬
+</a>
+
+<script>
+  // TAB SWITCHING
+  const tabButtons = document.querySelectorAll('.nav-pill');
+  const contents = document.querySelectorAll('.tab-content');
+
+  function activateTab(tabId) {
+    tabButtons.forEach(b => {
+      b.classList.toggle('active', b.dataset.tab === tabId);
+    });
+    contents.forEach(c => {
+      c.classList.toggle('hidden', c.id !== tabId);
+    });
+  }
+
+  tabButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const tabId = btn.dataset.tab;
+      activateTab(tabId);
+    });
+  });
+
+  // "Hire Me" button should open Contact tab
+  document.querySelectorAll('[data-open-contact]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      activateTab('contactTab');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+
+  // Basic front-end "success" message for contact form (no backend yet)
+  const contactForm = document.getElementById('contactForm');
+  const contactSuccess = document.getElementById('contactSuccess');
+
+  if (contactForm && contactSuccess) {
+    contactForm.addEventListener('submit', function(e) {
+      // Prevent actual submit for now (until you connect backend / AJAX)
+      e.preventDefault();
+      contactSuccess.classList.remove('hidden');
+      setTimeout(() => contactSuccess.classList.add('hidden'), 4000);
+      this.reset();
+    });
+  }
+</script>
+<script>
+  // TAB SWITCHING
+  const tabButtons = document.querySelectorAll('.nav-pill');
+  const contents = document.querySelectorAll('.tab-content');
+
+  function activateTab(tabId) {
+    tabButtons.forEach(b => {
+      b.classList.toggle('active', b.dataset.tab === tabId);
+    });
+    contents.forEach(c => {
+      c.classList.toggle('hidden', c.id !== tabId);
+    });
+  }
+
+  tabButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const tabId = btn.dataset.tab;
+      activateTab(tabId);
+    });
+  });
+
+  // "Hire Me" button should open Contact tab
+  document.querySelectorAll('[data-open-contact]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      activateTab('contactTab');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+
+  // 👉 OPTION 1: WhatsApp Direct Message Script
+  const contactForm = document.getElementById('contactForm');
+
+  if (contactForm) {
+    contactForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      let name = this.name.value;
+      let email = this.email.value;
+      let message = this.message.value;
+
+      let text =
+        `📩 New Contact Form Message\n\n` +
+        `👤 Name: ${name}\n` +
+        `📧 Email: ${email}\n` +
+        `📝 Message: ${message}`;
+
+      let phone = "919691890495"; // 👉 Yaha aapka WhatsApp number
+
+      let url = "https://wa.me/" + phone + "?text=" + encodeURIComponent(text);
+
+      window.open(url, "_blank");
+
+      this.reset();
+    });
+  }
+</script>
+
+
+</body>
+</html>
